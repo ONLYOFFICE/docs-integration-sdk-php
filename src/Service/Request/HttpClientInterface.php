@@ -29,7 +29,16 @@ namespace Onlyoffice\DocsIntegrationSdk\Service\Request;
 
 interface HttpClientInterface
 {
-    public function request($method, $url, $options);
+    /**
+     * Send a request; RequestService calls it as request($url, $method, $options)
+     *
+     * @param string $url - request address
+     * @param string $method - request method
+     * @param array $options - request options, e.g. "verify", "timeout", "headers", "body"
+     *
+     * @return void
+     */
+    public function request($url, $method, $options);
     public function getStatusCode();
     public function getBody();
 }
