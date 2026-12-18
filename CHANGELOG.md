@@ -1,5 +1,10 @@
 # Change Log
 
+##
+## Changed
+- SettingsManager::isIgnoreSSL parses the ignoreSSL setting and DOCS_INTEGRATION_SDK_HTTP_IGNORE_SSL as booleans, so "false" and "0" no longer disable SSL certificate verification
+- an ignoreSSL setting of "0" is no longer overridden by DOCS_INTEGRATION_SDK_HTTP_IGNORE_SSL
+
 ## 1.4.0
 ## Changed
 - updated list supported formats
