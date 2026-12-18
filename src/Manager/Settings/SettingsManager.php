@@ -402,16 +402,24 @@ abstract class SettingsManager implements SettingsManagerInterface
     /**
      * Get the ignore SSL value
      *
+     * The value is parsed as a boolean: only "1", "true", "on" and "yes" (case-insensitive) or true
+     * disable certificate verification. Any other value, including "false", "0" and unrecognized strings,
+     * keeps verification enabled. A setting stored as "0" or "false" takes precedence over the env value.
+     *
      * @return bool
      */
     public function isIgnoreSSL()
     {
-        if (!$this->useDemo()) {
-            return boolval($this->getBaseSettingValue($this->httpIgnoreSSL, EnvUtil::envKey("HTTP_IGNORE_SSL")))
-            === true;
+        if ($this->useDemo()) {
+            return false;
         }
 
-        return false;
+        $value = $this->getSetting($this->httpIgnoreSSL);
+        if ($value === null || $value === "") {
+            $value = $_ENV[EnvUtil::envKey("HTTP_IGNORE_SSL")] ?? null;
+        }
+
+        return filter_var($value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE) === true;
     }
 
     /**
