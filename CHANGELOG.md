@@ -1,5 +1,10 @@
 # Change Log
 
+##
+## Changed
+- HttpClientInterface::request parameters declared as ($url, $method, $options), the order RequestService passes them
+- declare RequestService::$httpClient to avoid the dynamic property deprecation on PHP 8.2+
+
 ## 1.4.0
 ## Changed
 - updated list supported formats
