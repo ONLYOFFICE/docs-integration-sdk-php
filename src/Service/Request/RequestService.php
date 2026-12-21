@@ -48,6 +48,7 @@ abstract class RequestService implements RequestServiceInterface
 
     protected SettingsManager $settingsManager;
     protected JwtManager $jwtManager;
+    protected HttpClientInterface $httpClient;
 
     abstract public function getFileUrlForConvert();
 
